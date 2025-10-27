@@ -1,0 +1,177 @@
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Theme variables */
+:root{
+  --bg-900: #030617;
+  --bg-800: #071026;
+  --accent-500: #60a5fa; /* light blue */
+  --accent-400: #38bdf8;
+  --muted: rgba(148,163,184,0.6);
+}
+
+/* Page background and visual layers */
+body {
+  margin: 0; /* remove default browser margin so UI can sit flush to top */
+  position: relative; /* ensure stacking context so background layers can sit behind content */
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(14,30,80,0.22), transparent),
+              radial-gradient(900px 500px at 90% 90%, rgba(4,12,33,0.4), transparent),
+              linear-gradient(180deg, var(--bg-900), var(--bg-800));
+  color: #e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Visual background container */
+.visual-bg{
+  position:absolute;
+  inset:0;
+  z-index: 0; /* place behind content which will be elevated (no negative z-index) */
+  overflow:hidden;
+  pointer-events:none;
+}
+
+/* Floating blobs */
+.blob{
+  position:absolute;
+  width:420px;
+  height:420px;
+  background: radial-gradient(circle at 30% 30%, rgba(56,189,248,0.16), transparent 30%),
+              radial-gradient(circle at 70% 70%, rgba(99,102,241,0.12), transparent 40%);
+  filter: blur(60px);
+  transform-origin:center;
+  opacity:0.95;
+  mix-blend-mode:overlay;
+  border-radius:50%;
+  top:10%;
+  left:-5%;
+  z-index: 0; /* ensure blobs are behind main content */
+}
+
+/* starfield overlay */
+.starfield{
+  position:absolute;
+  inset:0;
+  background-image: radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 6px 6px;
+  opacity:0.5;
+  animation: twinkle 6s linear infinite;
+  mix-blend-mode:screen;
+  transform: translateZ(0);
+  z-index: 0; /* ensure starfield is behind content */
+}
+
+/* Blob animation tweak (use existing keyframes) */
+.animate-blob {
+  animation: blob 12s infinite ease-in-out;
+}
+
+/* subtle twinkle */
+@keyframes twinkle {
+  0% { opacity: .3; transform: translateY(0px); }
+  50% { opacity: .6; transform: translateY(-4px); }
+  100% { opacity: .3; transform: translateY(0px); }
+}
+
+/* Glow and glass cards used by Page */
+.shadow-glow {
+  box-shadow: 0 6px 30px rgba(20,60,120,0.35), inset 0 1px 0 rgba(255,255,255,0.02);
+  border: 1px solid rgba(96,165,250,0.06);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  backdrop-filter: blur(6px) saturate(120%);
+}
+
+/* Chart / map wrapper to make visuals pop */
+.telemetry-chart-wrapper,
+.telemetry-map-wrapper {
+  background: linear-gradient(180deg, rgba(6,12,28,0.6), rgba(2,6,20,0.5));
+  border-radius: 12px;
+  padding: 10px;
+  position: relative;
+  overflow:hidden;
+  border: 1px solid rgba(96,165,250,0.06);
+}
+
+/* small top-left accent line for cards */
+.card-accent::before{
+  content: "";
+  position:absolute;
+  left:10px;
+  top:10px;
+  width:48px;
+  height:3px;
+  border-radius:3px;
+  background: linear-gradient(90deg, var(--accent-400), var(--accent-500));
+  opacity:0.9;
+  transform: translateY(-6px);
+}
+
+/* telemetry chart canvas stretch hint (if chart uses canvas) */
+.telemetry-chart-wrapper canvas,
+.telemetry-map-wrapper canvas,
+.telemetry-chart-wrapper svg,
+.telemetry-map-wrapper svg {
+  width:100% !important;
+  height:320px !important;
+  display:block;
+}
+
+/* improved scrollbar look to match theme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(2,6,23,0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(56,189,248,0.14), rgba(99,102,241,0.18));
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.02);
+}
+
+/* subtle heading shadow for contrast */
+.glow-heading {
+  text-shadow: 0 6px 30px rgba(59,130,246,0.12);
+}
+
+/* Enhanced scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}
